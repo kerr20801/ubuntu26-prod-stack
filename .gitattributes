@@ -1,0 +1,5 @@
+# Enforce LF line endings for all shell scripts so Windows checkouts never break bash!
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf

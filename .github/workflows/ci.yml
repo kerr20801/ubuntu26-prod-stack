@@ -1,0 +1,28 @@
+name: Bash Syntax & Lint Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify LF line endings (no CRLF in .sh)
+        run: |
+          if grep -rn $'\r' menu.sh scripts/*.sh; then
+            echo "ERROR: CRLF detected in shell scripts!"
+            exit 1
+          fi
+          echo "[OK] All shell scripts use LF line endings."
+
+      - name: Check bash syntax (bash -n)
+        run: |
+          for f in menu.sh scripts/*.sh; do
+            bash -n "$f"
+            echo "[OK] bash -n $f"
+          done
