@@ -41,9 +41,11 @@ while true; do
   echo "  [8] PostgreSQL Streaming Replication (Primary / Standby HA)"
   echo "  [9] ELK 9 Stack (Elasticsearch 9 + Logstash 9 + Kibana 9)"
   echo " [10] Prometheus + Node Exporter + Grafana OSS"
+  echo " [11] CVE-2026-145930 (DirtyWrap) kTLS 核心提權檢查 (--check)"
+  echo " [12] CVE-2026-145930 (DirtyWrap) 一鍵免重開機緩解 (--apply)"
   echo "  [0] 離開"
   echo "======================================================================"
-  read -r -p "請選擇項目 [0-10]: " choice
+  read -r -p "請選擇項目 [0-12]: " choice
 
   case "$choice" in
     1)  run_script "harden_ubuntu26.sh" --dry-run ;;
@@ -56,7 +58,9 @@ while true; do
     8)  run_script "install_postgres_ha_ubuntu26.sh" ;;
     9)  run_script "install_elk9_ubuntu26.sh" ;;
     10) run_script "install_prom_grafana_ubuntu26.sh" ;;
+    11) run_script "mitigate_dirtywrap_cve2026_145930.sh" --check || true ;;
+    12) run_script "mitigate_dirtywrap_cve2026_145930.sh" --apply ;;
     0)  echo "Bye!"; exit 0 ;;
-    *)  echo -e "\033[1;31m無效選項，請輸入 0-10。\033[0m" ;;
+    *)  echo -e "\033[1;31m無效選項，請輸入 0-12。\033[0m" ;;
   esac
 done
